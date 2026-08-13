@@ -8,7 +8,7 @@ local which_key = {
         -- refer to the configuration section below
         preset = "helix",
         delay = function(ctx)
-            return ctx.plugin and 0 or 1750
+            return ctx.plugin and 0 or 750
         end,
         icons = {
             keys = {

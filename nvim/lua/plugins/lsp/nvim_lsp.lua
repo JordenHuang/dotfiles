@@ -8,6 +8,7 @@ local nvim_lsp_config = {
         local override = {
             snippetSupport = false,
             deprecatedSupport = false,
+            semanticTokensProvider = nil,
         }
         local capabilities = require("cmp_nvim_lsp").default_capabilities(override)
 
@@ -47,7 +48,7 @@ local nvim_lsp_config = {
             settings = {
                 Lua = {
                     diagnostics = {
-                        globals = { "vim" },
+                        globals = { "vim", "Snacks" },
                     },
                     workspace = {
                         checkThirdParty = false,
@@ -72,6 +73,18 @@ local nvim_lsp_config = {
             root_dir = lspconfig.util.root_pattern("package.json", "tsconfig.json", "jsconfig.json", ".git"),
         })
 
+        -- lspconfig.vtsls.setup({
+        --     capabilities = capabilities,
+        --     settings = {
+        --         vtsls = {
+        --             tsserver = {
+        --             },
+        --         },
+        --     },
+        --     filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
+        --     root_dir = lspconfig.util.root_pattern("package.json", "tsconfig.json", "jsconfig.json", ".git"),
+        -- })
+
         -- Disable the diagnostic because it's annoying
         -- vim.diagnostic.disable()
 
@@ -92,7 +105,7 @@ local nvim_lsp_config = {
         vim.keymap.set("n", "<leader>l]", vim.diagnostic.goto_next,     opts("diagnostic goto next"))
         vim.keymap.set("n", "<leader>l[", vim.diagnostic.goto_prev,     opts("diagnostic goto prev"))
         -- vim.keymap.set("n", "<leader>fd", "<cmd>Telescope diagnostics<cr>", opts("Telescope diagnostics"))
-        vim.keymap.set("n", "<leader>fd", "<cmd>FzfLua diagnostics_document<cr>", opts("FzfLua diagnostics_document"))
+        -- vim.keymap.set("n", "<leader>fd", "<cmd>FzfLua diagnostics_document<cr>", opts("FzfLua diagnostics_document"))
     end
 }
 

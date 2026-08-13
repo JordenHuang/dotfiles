@@ -5,6 +5,7 @@
 -- - [No] yank, but preserve cursor position, see https://nanotipsforvim.prose.sh/sticky-yank
 -- - [x] Duplicate line with cursor position preserved, like vscode <alt-arrowdown>
 -- - [ ] Create a opts function here, and use this one on the other files
+-- - [ ] Rewrite subword module
 --]]
 
 local M = {}
@@ -18,11 +19,27 @@ M.scratch = require('my_scripts.scratch')
 local function find_file()
     if vim.bo.buftype == "terminal" then
         return vim.fn.feedkeys(":e ".. vim.fn.getcwd() .."/")
-    else
-        return vim.fn.feedkeys(":e ".. vim.fn.expand("%:p:h") .."/")
+    elseif vim.bo.buftype == "acwrite" then
+        local filename = vim.fn.expand("%")
+        local oil_buffer_prefix = "oil://"
+        if filename:sub(1, #oil_buffer_prefix) == oil_buffer_prefix then
+            return vim.fn.feedkeys(":e ".. filename:sub(#oil_buffer_prefix + 1))
+        end
     end
+    return vim.fn.feedkeys(":e ".. vim.fn.expand("%:p:h") .."/")
 end
 
+local function delete_subword_forward()
+    vim.cmd("norm! v")
+    M.subword.process_move('f')
+    vim.cmd("norm! d")
+end
+
+local function delete_subword_backward()
+    vim.cmd("norm! v")
+    M.subword.process_move('b')
+    vim.cmd("norm! d")
+end
 
 M.setup = function()
     local function opts(description)
@@ -52,14 +69,18 @@ M.setup = function()
     -- Find file (edit file)
     vim.keymap.set("n", "<leader>se", find_file, opts("Find files"))
 
-    -- Emacs like word navigation
+    -- Emacs like word navigation/deletion
+    vim.keymap.set('i', "<C-f>", "<Right>", opts("Cursor move character forward"))
+    vim.keymap.set('i', "<C-b>", "<left>", opts("Cursor move character backward"))
     vim.keymap.set({'n', 'i', 'v', 'o'}, "<A-f>", function() return M.subword.process_move('f') end, opts("Subword forward"))
     vim.keymap.set({'n', 'i', 'v', 'o'}, "<A-b>", function() return M.subword.process_move('b') end, opts("Subword backward"))
     vim.keymap.set('i', "<C-a>", "<Home>", opts("Cursor move to line home"))
     vim.keymap.set('i', "<C-e>", "<End>", opts("Cursor move to line end"))
+    vim.keymap.set('i', "<A-d>", delete_subword_forward, opts("Delete subword forward"))
+    vim.keymap.set('i', "<A-BS>", delete_subword_backward, opts("Delete subword backward"))
 
     -- Duplicate line
-    vim.keymap.set({'n', 'i'}, "<A-d>", "<cmd>copy .<CR>", opts("Duplicate line"))
+    vim.keymap.set({'n', 'i'}, "<A-v>", "<cmd>copy .<CR>", opts("Duplicate line"))
 end
 
 return M

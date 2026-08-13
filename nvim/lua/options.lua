@@ -11,6 +11,7 @@ vim.opt.smartindent = true
 vim.opt.autoindent = true
 
 vim.opt.cursorline = true
+vim.opt.hlsearch = false
 
 vim.opt.listchars = { tab = "> ", trail = "·", nbsp = "+" }
 vim.opt.list = true
@@ -37,8 +38,10 @@ vim.opt.clipboard = "unnamedplus"
 
 vim.opt.virtualedit = "block"
 
--- vim.opt.completeopt = { "menu", "menuone", "noselect" }
-vim.opt.completeopt = { "menu", "noinsert", "preview" }
+vim.opt.completeopt = { "menu", "noinsert", "longest", "preview" }
+
+vim.opt.wildmode = "full:longest:lastused,full"
+vim.opt.wildoptions = "pum,tagfile,fuzzy"
 
 vim.opt.inccommand = "split"
 

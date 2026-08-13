@@ -49,6 +49,7 @@ local lua_line = {
                 icons_enabled = false,
                 component_separators = { left = '', right = '' },
                 section_separators = { left = '', right = '' },
+                -- globalstatus = true, --(vim.o.laststatus == 3),
             },
             sections = {
                 lualine_a = {},

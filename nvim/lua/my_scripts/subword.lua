@@ -15,8 +15,9 @@ else if the char under cursor is a delimiter char,
 --]]
 
 
+-- NOTE:
 -- Delimiters: `~!@#^&*()-_=+[{]}\|\;: '",<.>/?
--- NOTE: $ and % not
+-- $ and % are not delimiters
 -- Try to use Alt-f and Alt-b below
 -- aaa`aa'aa aa"aa,aa@aa#aa_aa{aa}aa|aa$aa%aa^aa&aa*aa(aa)aa-aa+aa!aa~aa:aa<aa>aa.aa?aa/aa[aa]aa\aa
 M.delimiter_string = "`~!@#^&*()-_=+[{]}\\|;: '\",<.>/?"

@@ -84,6 +84,7 @@ local fzf_lua = {
         vim.keymap.set("n", "<leader>fl", ":FzfLua live_grep<CR>", opts("FzfLua live_grep"))
         vim.keymap.set("n", "<leader>fo", ":FzfLua oldfiles<CR>", opts("FzfLua oldfiles"))
 
+        vim.keymap.set("n", "<leader>fd", "<cmd>FzfLua diagnostics_document<cr>", opts("FzfLua diagnostics_document"))
     end
 }
 

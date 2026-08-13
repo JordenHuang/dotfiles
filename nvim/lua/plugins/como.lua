@@ -3,8 +3,8 @@ local function opts(description)
 end
 
 local compilation_mode = {
-    'JordenHuang/como.nvim',
-    -- dir = '~/mnvp/neovim_and_lua/como.nvim/',
+    -- 'JordenHuang/como.nvim',
+    dir = '~/mnvp/neovim_and_lua/como.nvim/',
     event = "VeryLazy",
     config = function()
         require('como').setup({
@@ -14,9 +14,18 @@ local compilation_mode = {
             custom_matchers = {
                 my = {
                     pattern = "(%S+)-(%d+)-(%d+)-(%S+)-(.+)",
-                    parts = { "filename", "lnum", "col", "etype", "message" }
+                    part_map = { "filename", "lnum", "col", "etype", "message" }
                 }
-            }
+            },
+            set_buf_keymap_cb = function(buf_nr)
+                vim.api.nvim_buf_set_keymap(buf_nr, 'n', 'q', ":q<CR>", {silent=true, noremap=true, desc="close como window"})
+                -- Pressing r to recompile
+                vim.api.nvim_buf_set_keymap(buf_nr, 'n', 'r', ":Como recompile<CR>", {silent=true, noremap=true, desc="como recompile"})
+                -- Jump to file when hit enter
+                vim.api.nvim_buf_set_keymap(buf_nr, 'n', "<CR>", ":Como jump_to_file<CR>", {silent=true, noremap=true, desc="como jump to file"})
+                -- Quit program when hit Ctrl+c
+                vim.api.nvim_buf_set_keymap(buf_nr, 'n', "<C-c>", ":Como kill_compilation<CR>", {silent=true, noremap=true, desc="como interrupt program"})
+            end
         })
 
         vim.api.nvim_set_keymap("n", "<leader>cc", ":Como compile<CR>", opts("Como compile"))

@@ -88,7 +88,7 @@ function M.setup_scratch_buffer(is_vim_enter)
     vim.api.nvim_set_option_value("swapfile", false, { buf = buf })
     vim.api.nvim_set_option_value("filetype", "lua", { buf = buf }) -- 支援語法高亮
 
-    vim.api.nvim_buf_set_name(buf, "*Scratch*")
+    vim.api.nvim_buf_set_name(buf, "*scratch*")
 
     -- 初始歡迎文字
     local header = {

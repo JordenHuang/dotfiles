@@ -25,6 +25,11 @@ local nvim_telescope = {
 
     config = function()
         require("telescope").setup {
+            pickers = {
+                find_files = {
+                    theme = "ivy",
+                }
+            },
             defaults = {
                 --preview = false,
                 preview = {

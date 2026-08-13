@@ -12,10 +12,12 @@ end
 
 --===== Plugins =====
 spec("catppuccin-theme")
+spec("vague-theme")
 spec("cmp")
 spec("colorizer")
 spec("comment")
-spec("fzf_lua")
+-- spec("fzf_lua")
+spec("snacks")
 spec("lua_line")
 spec("multi_cursor")
 spec("oil_nvim")
@@ -23,6 +25,7 @@ spec("todo_highlight")
 spec("treesitter")
 spec("which_key")
 spec("yazi")
+spec("lazydev")
 -- spec("terminal")
 -- spec("compilation_mode")
 
@@ -31,12 +34,15 @@ spec("lsp.mason")
 spec("lsp.nvim_lsp")
 
 spec("como")
+spec("neogit")
 
 
 --===== Unused plugins =====
 -- spec("telescope")
 -- spec("alpha_nvim")
 -- spec("nvim_tree")
+-- spec("refer")
+-- spec("mini_cmdline")
 
 -- Return to lazynvim.lua
 return M

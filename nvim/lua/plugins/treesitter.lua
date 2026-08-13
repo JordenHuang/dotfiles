@@ -13,11 +13,11 @@ local nvim_treesitter = {
                 "c", "lua", "vim", "vimdoc", "query",
                 "javascript", "html", "python", "cpp", "markdown", "yaml", "toml", "bash"
             },
-        sync_install = false,
-        highlight = { enable = true },
-        indent = { enable = true },
-    })
-end
+            sync_install = false,
+            highlight = { enable = false },
+            indent = { enable = true },
+        })
+    end
 }
 
 
