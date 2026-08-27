@@ -11,8 +11,9 @@ local function spec(path)
 end
 
 --===== Plugins =====
-spec("catppuccin-theme")
+-- spec("catppuccin-theme")
 spec("vague-theme")
+spec("koda-theme")
 spec("cmp")
 spec("colorizer")
 spec("comment")
