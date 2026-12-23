@@ -11,13 +11,13 @@
     {
       "dict": {
         "type": "ocd2",
-        "file": "TWVariants.ocd2"
+        "file": "TWVariantsRevPhrases.ocd2"
       }
     },
     {
       "dict": {
         "type": "ocd2",
-        "file": "TWVariantsRevPhrases.ocd2"
+        "file": "TWVariants.ocd2"
       }
     }
   ]
