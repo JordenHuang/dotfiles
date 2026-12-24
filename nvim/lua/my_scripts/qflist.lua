@@ -2,6 +2,11 @@ local M = {}
 
 M.last_command = nil
 
+local _completion = "customlist,v:lua.require'my_scripts.qflist'.compile_completion"
+if vim.fn.has("nvim-0.11") then
+  _completion = "shellcmdline"
+end
+
 M.get_cmd = function()
     local cmd
     vim.ui.input(
@@ -9,7 +14,7 @@ M.get_cmd = function()
             prompt = "Command: ",
             default = M.last_command,
             -- Use "shellcmdline" instead (Neovim 0.11 or above)
-            completion = "customlist,v:lua.require'my_scripts.qflist'.compile_completion",
+            completion = _completion,
         },
         function(input)
             cmd = input

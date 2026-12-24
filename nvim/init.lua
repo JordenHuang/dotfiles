@@ -7,9 +7,11 @@ require("keymaps")
 -- Auto commands
 require("autocmds")
 
--- Package manager: lazynvim
+-- LSP
+-- require("lsp")
+
+-- Package manager: lazy.nvim
 require("lazynvim")
 
 -- my scripts
 require("my_scripts.init").setup()
-

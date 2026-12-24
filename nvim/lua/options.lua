@@ -1,4 +1,8 @@
--- my neovim configure options
+if vim.fn.has("nvim-0.12") then
+  require("vim._core.ui2").enable({})
+end
+
+
 vim.opt.number = true
 vim.opt.relativenumber = true
 
@@ -30,7 +34,7 @@ vim.opt.signcolumn = "yes"
 
 vim.opt.mouse = "a"
 
--- vim.opt.splitbelow = true
+vim.opt.splitbelow = true
 vim.opt.splitright = true
 
 vim.opt.encoding = "utf-8"
@@ -38,7 +42,8 @@ vim.opt.clipboard = "unnamedplus"
 
 vim.opt.virtualedit = "block"
 
-vim.opt.completeopt = { "menu", "noinsert", "longest", "preview" }
+vim.opt.completeopt = "fuzzy,menuone,noselect,nosort,popup" -- add 'popup' for docs (sometimes)
+-- vim.opt.complete = "o,.,w,b,u,t"
 
 vim.opt.wildmode = "full:longest:lastused,full"
 vim.opt.wildoptions = "pum,tagfile,fuzzy"
